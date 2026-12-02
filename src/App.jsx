@@ -130,6 +130,9 @@ export default function App() {
     setLightboxState({ items: normalized, index: idx });
   }, []);
 
+  const handleIntroRevealStart = useCallback(() => setHeroReady(true), []);
+  const handleIntroComplete = useCallback(() => setShowIntro(false), []);
+
   return (
     <div className="min-h-screen bg-[#FBF8F3] text-[#121826]">
       {/* Subtle top gold scroll progress hairline */}
@@ -141,8 +144,8 @@ export default function App() {
 
       {showIntro && (
         <IntroOverlay
-          onRevealStart={() => setHeroReady(true)}
-          onComplete={() => setShowIntro(false)}
+          onRevealStart={handleIntroRevealStart}
+          onComplete={handleIntroComplete}
         />
       )}
 
