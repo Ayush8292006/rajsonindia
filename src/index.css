@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FBF8F3;
+  --color-midnight: #121826;
+  --color-gold: #C9A24B;
+  --color-gold-light: #DFC078;
+  --color-blush: #F1E6DA;
+  --color-taupe: #7A6E62;
+
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FBF8F3;
+    color: #121826;
+    overflow-x: clip;
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FBF8F3;
+    color: #121826;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Luxury editorial label */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* Hairline gold dividers */
+.gold-hairline {
+  height: 1px;
+  background-color: rgba(201, 162, 75, 0.35);
+}
+
+/* Intro gold shimmer sweep */
+@keyframes goldShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-gold-shimmer {
+  animation: goldShimmer 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Infinite marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Skeleton pulse */
+@keyframes luxuryPulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.skeleton-shimmer {
+  animation: luxuryPulse 1.8s ease-in-out infinite;
+}
+
+/* Hide scrollbars on horizontal snap carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .animate-gold-shimmer {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
